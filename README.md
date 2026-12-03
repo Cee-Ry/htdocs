@@ -15,7 +15,6 @@ A structured collection of **35 vanilla JavaScript and front-end web development
 - [How to Run](#how-to-run)
 - [Usage](#usage)
 - [Project Information](#project-information)
-- [Future Improvements](#future-improvements)
 - [License](#license)
 
 ---
@@ -24,7 +23,7 @@ A structured collection of **35 vanilla JavaScript and front-end web development
 
 **htdocs** is a self-contained repository of browser-based mini-applications and standalone JavaScript programs designed to practice and demonstrate core front-end programming concepts without relying on external frameworks or build tools.
 
-- **What it is:** A multi-project workspace containing **28 interactive web applications** (`index.html`, `styles.css`, `script.js`) and **7 standalone JavaScript modules/programs** (`script.js`).
+- **What it is:** A multi-project workspace containing **28 interactive web applications** (`index.html`, `styles.css`, `script.js`), **7 standalone JavaScript modules/programs** (`script.js`), and a root [`index.html`](index.html) directory listing page.
 - **What problem it solves:** Consolidates practical, working examples of everyday front-end behaviors—such as filtering, modal lightboxes, accessible tabs and menus, regex matching, client-side validation, persistent browser storage, audio playback, sorting visualization, and REST/JSON API fetching—into one navigable repository.
 - **Primary purpose:** Serve as an educational portfolio and hands-on code reference demonstrating progressive JavaScript mastery from basic DOM events to asynchronous programming.
 - **Intended users:** Students, instructors, and beginner-to-intermediate web developers studying core HTML, CSS, and vanilla JavaScript concepts.
@@ -116,7 +115,7 @@ All features listed below are implemented in the current repository:
 | **Browser & Web APIs** | DOM Manipulation & Event API, HTML5 `Audio` API, Web Storage API (`localStorage`), `<dialog>` Modal API, `Fetch` API, `contenteditable`, WAI-ARIA (`role`, `aria-live`, `aria-selected`, `aria-expanded`, `aria-controls`, `aria-current`) |
 | **Built-in JS Structures** | `RegExp`, `Date`, `Map`, `Set`, `JSON`, `Error` (`try`/`catch`/`finally`) |
 | **External Assets & APIs** | Google Fonts (`Lato`, `Roboto Mono`), freeCodeCamp CDN (`cdn.freecodecamp.org` images, audio clips, and JSON feeds), freeCodeCamp Weather Proxy API (`weather-proxy.freecodecamp.rocks`) |
-| **Tooling & Environment** | Git, any modern web browser, optional local static HTTP server (Apache/XAMPP `htdocs` or Python `http.server`), optional Node.js (for standalone `.js` scripts) |
+| **Tooling & Environment** | Git, any modern web browser, **Bun** or **Node.js** (`bunx http-server` / `npx http-server`, plus running standalone `.js` scripts), optional Apache/XAMPP `htdocs` |
 
 > **Note:** This repository uses zero third-party npm packages, bundlers, or front-end frameworks.
 
@@ -225,6 +224,7 @@ htdocs/
 ├── Weather App/
 │   └── index.html, styles.css, script.js
 │
+├── index.html
 └── README.md
 ```
 
@@ -232,7 +232,8 @@ htdocs/
 
 - **Topic Directories (`DOM Manipulation and Events/`, `JavaScript and Accessibility/`, `Debugging/`, `Basic Regex/`, `Form Validation/`, `Dates/`, `Audio and Video Events/`, `Maps and Sets/`, `localStorage and CRUD Operations/`, `Classes/`, `Functional Programming/`, `Asynchronous JavaScript/`):** Group related labs and exercises by JavaScript concept or browser API.
 - **Standalone Project Directories (`Build a Drum Machine/`, `Bank Account Management Program/`, `Weather App/`):** Root-level projects that stand on their own outside a multi-project topic folder.
-- **`index.html`:** Page markup and semantic/ARIA structure for each of the 28 browser applications.
+- **`index.html` (root):** Top-level directory index page linking to all 15 project/topic directories and `README.md`, with an inline script that sorts entries chronologically by last-modified date (oldest first).
+- **`index.html` (per-project):** Page markup and semantic/ARIA structure for each of the 28 browser applications.
 - **`styles.css`:** Dedicated styling and layout rules for each web application.
 - **`script.js`:** Client-side interactivity for web applications, or standalone logic/classes for the 7 script-only exercises.
 - **`README.md`:** Repository documentation (this file).
@@ -244,8 +245,8 @@ htdocs/
 ### Prerequisites
 - A modern web browser (Chrome, Firefox, Edge, or Safari)
 - **Git** (to clone the repository)
-- *(Optional)* **Python 3**, **Apache / XAMPP**, or **VS Code Live Server** to serve files over `http://localhost`
-- *(Optional)* **Node.js** to run the 7 standalone `script.js` programs from the command line
+- **Bun** or **Node.js** (to serve the repository with `bunx http-server` / `npx http-server`, and optionally run the 7 standalone `script.js` programs from the command line)
+- *(Optional)* **Apache / XAMPP** or **VS Code Live Server** as an alternative way to serve files over `http://localhost`
 - **Internet connection** for projects that load remote images, audio files, fonts, or JSON APIs (*Lightbox Viewer*, *Music Player*, *Build a Drum Machine*, *fCC Authors Page*, *fCC Forum Leaderboard*, *Weather App*)
 
 ### Setup Steps
@@ -266,13 +267,17 @@ htdocs/
 ### Running the Web Applications (28 Projects)
 
 #### Option 1: Using a Local Static HTTP Server (Recommended)
-Serving the repository over HTTP ensures `fetch` requests and `localStorage` behave consistently under a proper localhost origin:
+Serving the repository over HTTP ensures `fetch` requests and `localStorage` behave consistently under a proper localhost origin. Run `http-server` from the repository root using **Bun** or **Node.js**:
 
 ```bash
-python3 -m http.server 8000
+# Using Bun
+bunx http-server
+
+# Or using Node.js
+npx http-server
 ```
 
-Then open `http://localhost:8000/` in your browser and select any project directory (for example, `http://localhost:8000/Weather%20App/`).
+Then open `http://localhost:8080/` in your browser to view the root `index.html` directory listing and navigate to any project directory (for example, `http://localhost:8080/Weather%20App/`).
 
 > If placed inside an Apache/XAMPP `htdocs` directory, start Apache and browse to `http://localhost/<folder-path>/`.
 
@@ -285,7 +290,7 @@ xdg-open "Weather App/index.html"
 
 ### Running the Standalone JavaScript Programs (7 Projects)
 
-Execute any script-only exercise with Node.js (wrap paths containing spaces in quotes):
+Execute any script-only exercise with Node.js or Bun (wrap paths containing spaces in quotes):
 
 ```bash
 node "Basic Regex/Pig Latin Translator/script.js"
@@ -293,12 +298,15 @@ node "Dates/Date Conversion Program/script.js"
 node "Maps and Sets/Plant Nursery Catalog/script.js"
 ```
 
+(You can also substitute `bun` for `node`.)
+
 > **Note:** Four scripts—`Basic Regex/Spinal Case Converter/script.js`, `Basic Regex/Smart Word Replacement Function/script.js`, `Classes/Project Idea Board/script.js`, and `Bank Account Management Program/script.js`—define functions or classes without printing output on load. You can test them interactively in a browser DevTools console or preload them in Node.js (e.g., `node -i -e "$(cat 'Bank Account Management Program/script.js')"`).
 
 ---
 
 ## Usage
 
+- **Root Directory Index (`index.html`):** Open the root `index.html` via `http-server` (`http://localhost:8080/`) to view all 15 project/topic directories sorted chronologically by last-modified date and navigate directly to any project.
 - **Interactive UI & Accessibility Apps:** Open the corresponding `index.html` and interact via buttons, `<select>` dropdowns, `contenteditable` fields, or ARIA tab/menu controls.
 - **Validation & Storage Apps:**
   - *Customer Complaint Form*: Fill out fields and change focus (`change` event) or click **Submit** to see valid (green) and invalid (red) border indicators.
@@ -319,23 +327,10 @@ node "Maps and Sets/Plant Nursery Catalog/script.js"
 | Field | Details |
 | :--- | :--- |
 | **Project Type** | Academic / Practice Repository (Web Development & JavaScript Labs) |
-| **Course / Subject** | `[Course / Subject Name]` *(not specified inside repository files)* |
-| **Institution** | `[School / University Name]` *(not specified inside repository files)* |
-| **Development Status** | Completed (35 projects across 15 directories; latest commit `f2d7683` on 2026-12-03) |
+| **Course / Subject** | BSIT/IPT1 |
+| **Institution** | JHCSC |
+| **Development Status** | Completed (35 projects across 15 directories + root `index.html`; latest commit `94de683` on 2026-12-03) |
 | **Author / Contributor** | `Cee-Ry` (`eduaveceasar@gmail.com`) |
-
----
-
-## Future Improvements
-
-The following enhancements are suggested extensions and are **not** currently implemented:
-
-- **Root Navigation Portal:** Add a top-level `index.html` dashboard linking to all 28 web apps and summarizing the 7 standalone scripts.
-- **Data Persistence Upgrades:** Persist edits in the *Note Taking App* and cart items in the *Shopping Cart* using `localStorage`.
-- **Expanded Keyboard Accessibility:** Add arrow-key navigation to *Planets Tablist* and `Escape`-key dismissal to *Lightbox Viewer* and *Theme Switcher*.
-- **Weather App Enhancements:** Add custom city text search, loading indicators, and a Celsius/Fahrenheit toggle.
-- **Automated Testing:** Add unit tests (e.g., via Node's built-in `node:test` runner) for the standalone algorithm and class modules (`spinalCase`, `translatePigLatin`, `myReplace`, `BankAccount`, `ProjectIdeaBoard`, and `Plant Nursery Catalog`).
-- **Consistency Cleanup:** Standardize minor folder name spellings (e.g., `Emojie Reactor`, `Rock Paper Scissor Game`) and add an explicit license file.
 
 ---
 
