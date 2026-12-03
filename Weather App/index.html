@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <main class="app">
+      <h1>Weather App</h1>
+
+      <div class="controls">
+        <select id="city-select" aria-label="Select a city">
+          <option value=""></option>
+          <option value="new york">New York</option>
+          <option value="los angeles">Los Angeles</option>
+          <option value="chicago">Chicago</option>
+          <option value="paris">Paris</option>
+          <option value="tokyo">Tokyo</option>
+          <option value="london">London</option>
+        </select>
+        <button id="get-weather-btn" type="button">Get Weather</button>
+      </div>
+
+      <section id="weather-card" class="weather-card hidden">
+        <h2 id="location"></h2>
+        <img id="weather-icon" alt="" />
+        <p id="weather-main"></p>
+        <p id="main-temperature" data-unit="°C"></p>
+
+        <dl class="details">
+          <div>
+            <dt>Feels like</dt>
+            <dd id="feels-like" data-unit="°C"></dd>
+          </div>
+          <div>
+            <dt>Humidity</dt>
+            <dd id="humidity" data-unit="%"></dd>
+          </div>
+          <div>
+            <dt>Wind</dt>
+            <dd id="wind" data-unit="m/s"></dd>
+          </div>
+          <div>
+            <dt>Gust</dt>
+            <dd id="wind-gust" data-unit="m/s"></dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,102 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 3rem 1rem;
+  font-family: system-ui, sans-serif;
+  background: linear-gradient(160deg, #1d2b64, #3a7bd5);
+  color: #f5f7fa;
+}
+
+.app {
+  width: 100%;
+  max-width: 24rem;
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 1.5rem;
+}
+
+.controls {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+select,
+button {
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 6px;
+}
+
+select {
+  flex: 1;
+}
+
+button {
+  background: #ffd166;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:hover {
+  background: #ffc233;
+}
+
+.weather-card {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.weather-card.hidden {
+  display: none;
+}
+
+#weather-icon {
+  width: 80px;
+  height: 80px;
+}
+
+#weather-main {
+  font-size: 1.2rem;
+  text-transform: capitalize;
+}
+
+#main-temperature {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0.5rem 0 1rem;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.details dt {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.details dd {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* Units are added visually, so the element text stays just the value or N/A */
+[data-unit]:not(.na)::after {
+  content: " " attr(data-unit);
+}
